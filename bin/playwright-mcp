@@ -6,5 +6,9 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 if token=$(security find-generic-password -s playwright-mcp-extension-token -w 2>/dev/null); then
   export PLAYWRIGHT_MCP_EXTENSION_TOKEN="$token"
 fi
-exec npx -y @playwright/mcp@0.0.85 --extension --output-dir "$HOME/.cache/playwright-mcp" \
+# --background keeps agents from focusing Brave or switching your active tab.
+# --session-name titles each agent's tab group with its working directory, so
+# concurrent agents get separate, labeled groups.
+exec npx -y @playwright/mcp@0.0.86 --extension --background --session-name "${PWD##*/}" \
+  --output-dir "$HOME/.cache/playwright-mcp" \
   --executable-path "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" "$@"
