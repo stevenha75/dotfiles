@@ -96,7 +96,11 @@ git); reference env vars instead.
 
 `playwright` in `.mcp.json` runs `bin/playwright-mcp`, which drives the main Brave
 profile through the [Playwright extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm),
-so agents reuse your logins and passkeys. Each client gets its own tab group. The
+so agents reuse your logins and passkeys. Each client gets its own tab group,
+opened in the background so it never takes focus. Chromium freezes background
+tabs and drops their input, so `bin/playwright-mcp-focus.cjs` patches Playwright
+to turn on focus emulation for agent tabs, which keeps them clicking and typing
+(even with the screen locked). The
 extension token that skips the approval dialog is in the Keychain
 (`playwright-mcp-extension-token`); after rotating it in the extension, re-run the
 `security add-generic-password` line in `bin/playwright-mcp`.
