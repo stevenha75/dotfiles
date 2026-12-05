@@ -7,7 +7,8 @@ if token=$(security find-generic-password -s playwright-mcp-extension-token -w 2
   export PLAYWRIGHT_MCP_EXTENSION_TOKEN="$token"
 fi
 # Background tabs only take clicks and typing with focus emulation on.
-export NODE_OPTIONS="--require $(dirname "$0")/playwright-mcp-focus.cjs ${NODE_OPTIONS:-}"
+bin_dir=$(cd "$(dirname "$0")" && pwd)
+export NODE_OPTIONS="--require \"$bin_dir/playwright-mcp-focus.cjs\" ${NODE_OPTIONS:-}"
 # --background keeps agents from focusing Brave or switching your active tab.
 # --session-name titles each agent's tab group with its working directory, so
 # concurrent agents get separate, labeled groups.
