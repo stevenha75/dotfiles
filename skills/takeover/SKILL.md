@@ -1,6 +1,6 @@
 ---
 name: takeover
-description: Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover of one.
+description: Take over existing work. Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover.
 ---
 
 # Takeover
@@ -24,9 +24,8 @@ If the work will be squashed, preserve human author/co-author credit in the
 merge commit too, using verified identities rather than guessed emails. Model
 attribution is not a substitute for contributor credit.
 
-For a continuation with a PR, use `modernize` to update it against its intended
-base. For a branch or thread without a PR, use the confirmed base and update
-the continuation without requiring a PR. Rework what is necessary to finish the same goal, not
+Use `modernize` to update the continuation against its intended base and
+current architecture. Rework what is necessary to finish the same goal, not
 unrelated features. Simplify the implementation without dropping intended
 behavior or surfaces. Recheck the source PR too: it may have improved while
 you were working.

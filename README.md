@@ -119,10 +119,25 @@ Commit identity: `.gitconfig-mar10tech` applies to repos under
 
 ## Skills
 
-All personal and general workflow skills live in `skills/` (`slack-post`,
-`github-stacks`, and the `s-kit` skills; `skills/LICENSE-tstack` keeps upstream
-MIT attribution). Codex reads `~/.agents/skills` natively, Claude Code loads
-them via `agents@home`, and Antigravity reads them through the
-`~/.gemini/config/skills` symlink. `disabled-skills/` holds skills that are
-turned off. Company-specific Linear, infrastructure, and deployment skills
-come from the work marketplace and can be installed separately.
+All three tools read the same `skills/` directory. It contains two personal
+skills (`github-stacks` and `slack-post`) and an unmodified copy of
+[tstack](https://github.com/t3dotgg/tstack) at `skills/.tstack-rev` (see
+`skills/LICENSE-tstack`). Keep personal preferences in `AGENTS.md` and leave
+`s-kit@mar10tech` disabled in Claude Code and Codex to avoid loading a second
+copy of tstack. The work plugin `mar10@mar10tech` is independent.
+
+To update tstack, start on a clean branch and review the upstream diff.
+Apply only changes under `skills/` so personal skills stay in place.
+
+```sh
+git fetch --no-tags https://github.com/t3dotgg/tstack.git main
+old=$(cat skills/.tstack-rev)
+new=$(git rev-parse FETCH_HEAD)
+git diff "$old" "$new" -- skills/ LICENSE
+git diff --binary "$old" "$new" -- skills/ | git apply --index
+git diff "$new" -- skills/
+```
+
+The last diff should show only the revision, license and personal skills.
+Once it does, copy any license change to `skills/LICENSE-tstack` and run
+`echo "$new" > skills/.tstack-rev`. Commit the revision and skills together.

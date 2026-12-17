@@ -1,14 +1,13 @@
 ---
 name: file-pr
-description: Use when the user asks to file, open, or create a PR.
+description: File a concise pull request. Use when the user asks to file, open, or create a PR.
 ---
 
 # File PR
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
-contents match the goal. If the work needs dependent PRs, open them as a stack
-with the `github-stacks` skill.
+contents match the goal.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
@@ -34,10 +33,6 @@ GOOD
 
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-Before opening the PR, read the repository's pull request template and PR
-conventions check when present, and verify the branch name, title, and
-description against them.
-
 Include a brief Verification section stating how you proved the change (repro
 command output, temporary test run before cleanup, scenario run, or
 before/after captures). When no permanent test cleared the repo's bar, write
@@ -54,8 +49,6 @@ substitute another model's name.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
-
-Upload screenshots and videos only with `gh pr create --attach`.
 
 Open a real PR rather than a draft so review bots run. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with

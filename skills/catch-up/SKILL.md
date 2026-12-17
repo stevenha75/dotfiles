@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Use for 'catch up' or 'catch me up' on an old thread. Use modernize to catch a PR up.
+description: Trigger this if the user says 'catch up' or 'catch me up'.
 ---
 
 # Catch Up
@@ -8,8 +8,7 @@ description: Use for 'catch up' or 'catch me up' on an old thread. Use modernize
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-Answer status questions read-only. An instruction to catch up the thread
-authorizes closing this thread's own PRs/issues, posting
+A "catch up" request authorizes closing this thread's own PRs/issues, posting
 the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
 task-started resources, and settling on Drop. Never merge or close a teammate's
 PR. Use `leaving-pr-comments` for every GitHub comment.
@@ -55,7 +54,6 @@ work is still needed or when dropping is a borderline call.
      not prove the implementation still fits.
    - If the goal still holds but the implementation no longer fits, stop before
      pushing and note the smallest credible rewrite in the ELI5.
-   - For a stack, use `github-stacks` to sync all layers together.
    - Otherwise rebase onto the freshly fetched base (use a disposable worktree
      if the active one has uncommitted user edits), verify intent with
      `git range-diff`, run focused checks for the touched area, and push with
