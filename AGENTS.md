@@ -32,9 +32,11 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 - A question is a request for an answer, not for changes. If the message opens with "how hard would it be", "what are your thoughts", "why does", "should we", "is it possible", "can X do Y", or otherwise asks rather than instructs: answer it, and do not edit files.
 - If the answer is obvious and the change is trivial, still answer first and offer the change. Ask before making it.
+- Even during `full-stop`, a clarification alone leaves the PR title, draft status and merge settings unchanged.
 
 ## Match ceremony to the task
 
+- When a plugin duplicates a skill in `~/.agents/skills`, prefer the personal copy.
 - Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks.
 - When several agents do work in parallel, state file ownership up front so they do not collide.
 
@@ -62,4 +64,5 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 - **Open a real PR, not a draft.** Drafts do not get review-bot coverage.
 - **Rebase onto latest `main` before opening.** Stale branches conflict and waste a review round.
 - When asked to monitor or babysit a PR: poll checks and comments newer than the last push; verify each bot finding against the source before acting on it; fix real ones and dismiss false positives with a written reason; fix CI failures, distinguishing real breaks from known infra flakes. If nothing is new, stay quiet. Do not post filler comments. Stop when the repo's review bots are green on the latest commit.
+- Outside T3 Code, use `pr-wait --until ready` for CI with Greptile or Macroscope and `--until green` for CI alone. If the repo has no CI, check GitHub directly. If a bot review is required, verify the bot reviewed the current commit before merging. The watcher can mistake a job name for a review.
 - Merge only per the disposition given in the request (merge when green, or stop and report). If none was given, report and ask.

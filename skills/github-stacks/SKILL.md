@@ -7,9 +7,8 @@ description: Use when the user mentions a stack, stacked PRs, `gh stack`, or dep
 
 A stack is a chain of PRs where each PR targets the branch below it, so each
 shows only its own layer. GitHub merges the whole stack in one step, so you
-never merge, rebase and wait for CI once per PR. Use the `gh stack` CLI. Your
-training data probably predates it, so trust this skill and
-`gh stack <command> --help` over memory.
+never merge, rebase and wait for CI once per PR. Use `gh stack <command> --help`
+to check the installed CLI's flags.
 
 ## When to stack
 
@@ -20,8 +19,7 @@ training data probably predates it, so trust this skill and
 - Open separate PRs off `main` when the parts are independent. Stacks are
   linear: one parent and at most one child per layer.
 
-Decide before writing code. Build each layer on its own branch, bottom first.
-Don't build everything on one branch and split it up later.
+Give each layer its own branch based on the layer below it.
 
 ## Setup
 
