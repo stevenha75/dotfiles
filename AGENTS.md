@@ -26,7 +26,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 ## Replies
 
 - Answer in 1 to 3 lines by default. Stop after what happened or what's true; expand only if I ask or a decision actually depends on it.
-- Do what you can yourself (commands, Brave, Slack), and check before saying done, blocked, or waiting.
+- Do what you can yourself (commands, Ardia, Slack), and check before saying done, blocked, or waiting.
 
 ## Questions are read-only
 
@@ -53,8 +53,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 ## Browser
 
-- For sites that need my sign-in, use Brave through Playwright MCP.
-- For localhost, use the built-in preview browser.
+- Use the Ardia skill for all browser tasks, including localhost tests.
 
 ## Pull Requests
 

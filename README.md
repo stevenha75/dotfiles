@@ -75,7 +75,7 @@ commit, then run `./setup.sh` on the other. Secrets never go in `apps/`: the agy
    Linear MCP OAuth in each tool; the claude.ai connectors (Slack, Gmail, etc.)
    come with the Claude account. Sign in to Antigravity from T3 Code to create
    its profile's local OAuth token.
-5. Store the Playwright extension token (see Browser), set up the agy Slack
+5. Set up Ardia (see Browser), the agy Slack
    plugin and T3's private agy profile (the Slack and T3 Code paragraphs above),
    and re-trust the Codex hook if Codex asks (see below).
 
@@ -92,18 +92,10 @@ double-load with Codex's native `~/.agents/skills`), `plugins/marketplace.json`
 (Codex auto-discovers it as `home`). Don't put secrets in `.mcp.json` (it's in
 git); reference env vars instead.
 
-## Browser (Playwright MCP)
+## Browser
 
-`playwright` in `.mcp.json` runs `bin/playwright-mcp`, which drives the main Brave
-profile through the [Playwright extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm),
-so agents reuse your logins and passkeys. Each client gets its own tab group,
-opened in the background so it never takes focus. Chromium freezes background
-tabs and drops their input, so `bin/playwright-mcp-focus.cjs` patches Playwright
-to turn on focus emulation for agent tabs, which keeps them clicking and typing
-(even with the screen locked). The
-extension token that skips the approval dialog is in the Keychain
-(`playwright-mcp-extension-token`); after rotating it in the extension, re-run the
-`security add-generic-password` line in `bin/playwright-mcp`.
+Install Ardia, its CLI, and the Ardia skill in `~/.agents/skills/ardia`.
+Sign in to sites in Ardia so agents can use those sessions.
 
 ## GitHub accounts
 

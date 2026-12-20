@@ -6,10 +6,9 @@ cask "codex"
 cask "antigravity-cli"
 cask "t3-code@nightly"
 cask "chatgpt"         # Codex computer use and browser
-cask "brave-browser"   # bin/playwright-mcp drives it
 brew "gh"              # bin/gh and git credentials
 brew "git"
-brew "node"            # npx for Playwright MCP
+brew "node"
 brew "uv"
 
 # CLIs
