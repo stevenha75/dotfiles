@@ -75,9 +75,8 @@ commit, then run `./setup.sh` on the other. Secrets never go in `apps/`: the agy
    Linear MCP OAuth in each tool; the claude.ai connectors (Slack, Gmail, etc.)
    come with the Claude account. Sign in to Antigravity from T3 Code to create
    its profile's local OAuth token.
-5. Set up Ardia (see Browser), the agy Slack
-   plugin and T3's private agy profile (the Slack and T3 Code paragraphs above),
-   and re-trust the Codex hook if Codex asks (see below).
+5. Set up the agy Slack plugin and T3's private agy profile (see the Slack and
+   T3 Code paragraphs above). Re-trust the Codex hook if Codex asks (see below).
 
 `hooks/session-start.sh` runs at session start in Claude Code, Codex, and
 terminal `agy`. It refreshes Codex's copy of `agents@home` (picks up `.mcp.json`
@@ -91,11 +90,6 @@ Plumbing: `.claude-plugin/` (Claude plugin + marketplace, loads `skills/`),
 double-load with Codex's native `~/.agents/skills`), `plugins/marketplace.json`
 (Codex auto-discovers it as `home`). Don't put secrets in `.mcp.json` (it's in
 git); reference env vars instead.
-
-## Browser
-
-Install Ardia, its CLI, and the Ardia skill in `~/.agents/skills/ardia`.
-Sign in to sites in Ardia so agents can use those sessions.
 
 ## GitHub accounts
 
