@@ -53,7 +53,7 @@ I wanted to share some of my preferences here so we can be more aligned as we wo
 
 ## Browser
 
-- Use the Ardia skill for all browser tasks, including localhost tests.
+- Use Ardia when you need my open tabs or signed-in sessions.
 
 ## Pull Requests
 

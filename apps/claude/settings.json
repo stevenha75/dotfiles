@@ -1,9 +1,27 @@
 {
+  "permissions": {
+    "deny": [
+      "Skill(mar10:marten)",
+      "Skill(mar10:linear-sweep)",
+      "Skill(mar10:atlantis)",
+      "Skill(mar10:github-stacks)",
+      "Skill(mar10:atlantis-conflicts)",
+      "Skill(mar10:remove-unnecessary-tests)",
+      "Skill(mar10:slack-post)",
+      "Skill(mar10:rate-sources)",
+      "Skill(mar10:feedback)",
+      "Skill(skill-creator)",
+      "Skill(anthropic-skills:skill-creator)",
+      "Skill(anthropic-skills:computer-use)"
+    ]
+  },
   "enabledMcpjsonServers": [
     "linear"
   ],
   "enabledPlugins": {
-    "agents@home": true
+    "agents@home": true,
+    "mar10@mar10tech": true,
+    "s-kit@mar10tech": false
   },
   "extraKnownMarketplaces": {
     "home": {
@@ -11,8 +29,21 @@
         "source": "directory",
         "path": "__HOME__/.agents"
       }
+    },
+    "mar10tech": {
+      "source": {
+        "source": "github",
+        "repo": "mar10tech/marten",
+        "sparsePaths": [
+          ".claude-plugin",
+          "agent-kit"
+        ]
+      }
     }
   },
   "outputStyle": "Concise",
-  "theme": "auto"
+  "theme": "auto",
+  "skillOverrides": {
+    "anthropic-skills:computer-use": "off"
+  }
 }

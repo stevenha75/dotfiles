@@ -105,15 +105,18 @@ Commit identity: `.gitconfig-mar10tech` applies to repos under
 
 ## Skills
 
-All three tools read the same `skills/` directory. It contains two personal
-skills (`github-stacks` and `slack-post`) and an unmodified copy of
-[tstack](https://github.com/t3dotgg/tstack) at `skills/.tstack-rev` (see
-`skills/LICENSE-tstack`). Keep personal preferences in `AGENTS.md` and leave
-`s-kit@mar10tech` disabled in Claude Code and Codex to avoid loading a second
-copy of tstack. The work plugin `mar10@mar10tech` is independent.
+The shared `skills/` directory tracks [tstack](https://github.com/t3dotgg/tstack)
+at `skills/.tstack-rev` (see `skills/LICENSE-tstack`). The local `council` skill
+uses Astra, Opus and Neon as examples. Leave `s-kit@mar10tech` disabled in
+Claude Code and Codex to avoid loading a second copy of tstack.
+
+Claude reads `agents@home` directly from this checkout. Run
+`claude plugin details agents@home` to check which skills it sees.
+Claude's skill exclusions are saved in `apps/claude/settings.json`.
+Codex's exclusions stay local in `~/.codex/config.toml`.
 
 To update tstack, start on a clean branch and review the upstream diff.
-Apply only changes under `skills/` so personal skills stay in place.
+Apply only changes under `skills/` and preserve local edits.
 
 ```sh
 git fetch --no-tags https://github.com/t3dotgg/tstack.git main
@@ -124,6 +127,6 @@ git diff --binary "$old" "$new" -- skills/ | git apply --index
 git diff "$new" -- skills/
 ```
 
-The last diff should show only the revision, license and personal skills.
-Once it does, copy any license change to `skills/LICENSE-tstack` and run
+Check the last diff for unexpected changes beyond the revision, license and
+local edits. Copy any license change to `skills/LICENSE-tstack` and run
 `echo "$new" > skills/.tstack-rev`. Commit the revision and skills together.
